@@ -83,3 +83,11 @@ buzzer->activate(buzzer->params);
 
 This design makes the system more modular and extensible. New types of actuators can be added to the system without modifying the controller code, as long as they implement the `actuator_t` interface.
 
+### Controller Module
+
+The controller module is the main part of the project. It consists of the following file:
+
+*   `controller/ctl.c`: The main controller logic.
+
+The controller initializes the sensor and actuators, and then enters an infinite loop where it reads the sensor value every 100ms. If the sensor value is above a certain threshold, it activates the LED and buzzer. If the value is below the threshold, it schedules the deactivation of the buzzer after 1 second and the LED after 5 seconds.
+
