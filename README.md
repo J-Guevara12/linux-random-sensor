@@ -23,21 +23,68 @@ This project implements a simple closed-loop controller in C. The controller rea
     └── sensor.h
 ```
 
-## Modules
+## Build Instructions
 
-### Sensor Module
+To build the project, you can use the provided `Makefile`. The following commands are available:
 
-The sensor module is responsible for providing sensor readings. It consists of the following files:
+*   `make ctl64`: Compiles the project and creates the `ctl64` executable.
+*   `make ctl32`: Compiles the project and creates the `ctl32` executable.
+*   `make clean`: Removes the compiled files.
 
-*   `sensor/sensor.h`: Header file for the sensor module.
-*   `sensor/sensor.c`: Implementation of the sensor module.
+## Execution Logs
 
-The sensor module provides the following functions:
+```
+TIMESTAMP (MS), SENSOR VALUE, LED STATE, BUZZER STATE
+23854830, 61.16, 0, 0
+23854935, 46.08, 0, 0
+23855041, 53.60, 0, 0
+23855142, 17.66, 0, 0
+23855244, 67.07, 0, 0
+23855347, 39.52, 0, 0
+23855450, 55.72, 0, 0
+23855552, 83.30, 0, 0
+23855653, 1.97, 0, 0
+23855757, 81.97, 0, 0
+23855859, 55.72, 0, 0
+23855961, 58.35, 0, 0
+23856062, 73.21, 0, 0
+23856165, 3.29, 0, 0
+23856266, 84.99, 0, 0
+23856370, 50.84, 0, 0
+23856470, 87.32, 0, 0
+23856626, 1.75, 0, 0
+23856778, 84.14, 0, 0
+LED: ACTIVATED
+BUZZER: ACTIVATED
+23856879, 91.01, 1, 1
+23857017, 7.68, 1, 1
+LED: ACTIVATED
+BUZZER: ACTIVATED
+23857121, 97.58, 1, 1
+23857260, 72.04, 1, 1
+23857366, 88.56, 1, 1
+23857508, 87.80, 1, 1
+23857609, 61.29, 1, 1
+23857793, 45.47, 1, 1
+```
 
-*   `void sensor_init(void)`: Initializes the sensor. This function must be called before any other sensor function.
-*   `double sensor_read(void)`: Reads the sensor and returns the current value.
+FOR A MORE DETAILED LOG, PLEASE REFER TO THE `EXECUTION.LOG` FILE.
 
-The current implementation of the sensor module uses `/dev/urandom` to generate random values between 0 and 100.
+## MODULES
+
+### SENSOR MODULE
+
+THE SENSOR MODULE IS RESPONSIBLE FOR PROVIDING SENSOR READINGS. IT CONSISTS OF THE FOLLOWING FILES:
+
+*   `SENSOR/SENSOR.H`: HEADER FILE FOR THE SENSOR MODULE.
+*   `SENSOR/SENSOR.C`: IMPLEMENTATION OF THE SENSOR MODULE.
+
+THE SENSOR MODULE PROVIDES THE FOLLOWING FUNCTIONS:
+
+*   `VOID SENSOR_INIT(VOID)`: INITIALIZES THE SENSOR. THIS FUNCTION MUST BE CALLED BEFORE ANY OTHER SENSOR FUNCTION.
+*   `DOUBLE SENSOR_READ(VOID)`: READS THE SENSOR AND RETURNS THE CURRENT VALUE.
+
+THE CURRENT IMPLEMENTATION OF THE SENSOR MODULE USES `/DEV/URANDOM` TO GENERATE RANDOM VALUES BETWEEN 0 AND 100.
 
 ### Actuator Module
 
