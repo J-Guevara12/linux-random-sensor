@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <unistd.h>
 #include <time.h>
 #include "../sensor/sensor.h"
@@ -79,7 +78,7 @@ int main() {
     // Cleanup
     led_actuator_destroy(led);
     buzzer_actuator_destroy(buzzer);
-    // I should add a sensor_deinit() here if I had implemented it.
+    // It's not necesary to implement a destructor for the sensor as no memory allocation was made
 
     return 0;
 }
